@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- SECURITY_POLICY_START -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js 'sha256-0QXW3SSMK89h4ve4LZ7DhxfIRMof6m4+G/4NlZGAeOc=' 'sha256-Ssh4FKjEw2uCpDaNVX8OOgRW5KGB1gaHVszgd+mEMP4=' 'sha256-uzoPM01A/VZ/MULFYzMTDpdPjyl1V3IcK0tDwSUj8Kg='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js 'sha256-KOmq9AxC+CMYsz+B/pXvOeeWNVtBAjG4oCKIpk9iBQw=' 'sha256-SYBYdy36MbfDMsNkodzOq0XxY4xbep27+Pd1Ve6OWM0=' 'sha256-uzoPM01A/VZ/MULFYzMTDpdPjyl1V3IcK0tDwSUj8Kg='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- SECURITY_POLICY_END -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -861,7 +861,7 @@ footer {
 #hero-water{ position:absolute; inset:0; z-index:1; pointer-events:none;
   mix-blend-mode:screen; opacity:0.56; filter:blur(1.5px); -webkit-filter:blur(1.5px); }
 </style>
-<link rel="stylesheet" href="cinematic.css">
+<link rel="stylesheet" href="cinematic.css?v=1214">
 </head>
 <body>
 
@@ -874,7 +874,7 @@ footer {
     <li><a href="#works">Works</a></li>
     <li><a href="lotus.html">Lotus</a></li>
     <li><a href="#about">About</a></li>
-    <li><a href="journal.html">Journal</a></li>
+    <li><a href="https://digital-katsuyo.com/">Journal</a></li>
     <li><a href="international.html">International</a></li>
     <li><a href="#contact">Contact</a></li>
     <li><button class="lang-toggle" id="langToggle" type="button" aria-label="英語に切り替える">EN</button></li>
@@ -898,19 +898,25 @@ footer {
   <canvas id="light-field" aria-hidden="true"></canvas>
   <div class="hero-orbit" aria-hidden="true"><span>LIGHT / MATERIAL / SPACE</span></div>
   <div class="hero-content">
-    <p class="hero-mark">atelier TECNOFORM &nbsp; / &nbsp; est. 1983</p>
+    <p class="hero-mark">KOBE, JAPAN &nbsp; / &nbsp; EST. 1983</p>
     <h1 class="hero-title">光と水を、<br><em>空間に。</em></h1>
     <p class="hero-sub"><em class="hero-sub-poem">Glass, Washi &amp; Light</em><br>神戸の工房から、国内外の空間へ。</p>
-    <p class="hero-positioning">ガラス・和紙・光のアート ｜ 構想から制作・設置まで一貫制作</p>
-    <a class="hero-enter" href="#works"><span data-cinema-ja="光の作品をめぐる" data-cinema-en="Explore the works">光の作品をめぐる</span><span aria-hidden="true">↗</span></a>
+    <p class="hero-positioning">ガラスと和紙の空間造形。<wbr>構想から設置まで。</p>
+    <a class="hero-enter" href="#works"><span data-cinema-ja="作品一覧へ" data-cinema-en="Explore the works">作品一覧へ</span><span aria-hidden="true">↓</span></a>
+    <a class="inquire" href="#contact" data-cinema-ja="制作のご相談" data-cinema-en="Get in touch">制作のご相談</a>
   </div>
-  <a class="hero-scroll" href="#works">Scroll to discover</a>
-  <div class="scene-caption"><span class="scene-kicker">SELECTED SCENE <span id="scene-number">01 / 06</span></span><p id="scene-title">ザ・リッツ・カールトン東京</p></div>
-  <div class="scene-controls" aria-label="作品写真と動きの操作">
-    <button type="button" id="scene-prev" aria-label="前の作品写真">←</button>
-    <button type="button" id="scene-next" aria-label="次の作品写真">→</button>
+  <div class="scene-bar">
+    <div class="scene-controls">
+      <button type="button" id="scene-prev">←</button>
+      <button type="button" id="scene-next">→</button>
+    </div>
+    <button type="button" class="scene-caption" id="scene-open">
+      <span class="scene-kicker"><span id="scene-number"></span><span data-cinema-ja="この作品を見る ↗" data-cinema-en="View project ↗"></span></span>
+      <span id="scene-title"></span>
+    </button>
     <button type="button" id="motion-toggle" aria-pressed="false">動きを止める</button>
   </div>
+  <div id="scene-track" aria-hidden="true"></div>
 </section>
 
 <!-- TRUST BAR -->
@@ -929,6 +935,7 @@ footer {
     <h2 class="section-title">Works</h2>
   </div>
   <p class="works-lead reveal">光が素材と出会い、空間に水のゆらぎが宿る。<br>ホテル・商業・住空間・文化施設に紡いできた、作品群。</p>
+  <div id="collection" role="group"></div>
   <div class="works-grid" id="worksGrid">
     <!-- JSで動的生成 -->
   </div>
@@ -938,7 +945,7 @@ footer {
 <section class="mid-cta-band reveal">
   <p class="mid-cta-text">あなたのプロジェクトに、ひとつの光を。</p>
   <a href="#contact" class="mid-cta-link">プロジェクトのご相談 →</a>
-  <p class="mid-cta-journal"><a href="journal.html">制作と技術のノート｜TECNOFORM JOURNAL →</a></p>
+  <p class="mid-cta-journal"><a href="https://digital-katsuyo.com/">制作と技術のノート｜TECNOFORM JOURNAL →</a></p>
 </section>
 
 <!-- CONCEPT -->
@@ -1288,7 +1295,9 @@ function updateWorksLang(){
 }
 window.updateWorksLang = updateWorksLang;
 
-function openLightbox(project){
+var returnFocus;
+function openLightbox(project, startIndex){
+  returnFocus = document.activeElement;
   currentProject = project;
   currentIdx = 0;
   var f = tfFields(project);
@@ -1296,9 +1305,10 @@ function openLightbox(project){
   lbMeta.textContent = f.meta || '';
   lbDesc.innerHTML = f.desc || '';
   lbCredit.innerHTML = f.credit || '';
-  showImage(0);
+  showImage(startIndex || 0);
   lb.classList.add('is-open');
   lb.setAttribute('aria-hidden','false');
+  lbClose.focus({preventScroll:true});
   lb.scrollTop = 0;
   document.body.style.overflow = 'hidden';
 }
@@ -1308,15 +1318,19 @@ function closeLightbox(){
   document.body.style.overflow = '';
   lb.scrollTop = 0;
   currentProject = null;
+  if(returnFocus) returnFocus.focus({preventScroll:true});
 }
 function showImage(idx){
   if(!currentProject) return;
   var total = currentProject.slides.length;
   currentIdx = (idx + total) % total;
   lbImg.classList.add('loading');
+  var source = currentProject.slides[currentIdx];
   var img = new Image();
   img.onload = function(){
-    lbImg.src = currentProject.slides[currentIdx];
+    if(!currentProject || currentProject.slides[currentIdx] !== source) return;
+    lbImg.src = source;
+    lbImg.alt = lbTitle.textContent + ' ' + (currentIdx + 1) + ' / ' + total;
     setTimeout(function(){ lbImg.classList.remove('loading'); }, 30);
   };
   img.src = currentProject.slides[currentIdx];
@@ -1396,7 +1410,7 @@ lb.addEventListener('touchend', function(e){
   var MAP = {
     ".hero-mark":["Noriaki Eto &nbsp;/&nbsp; est. 1983"],
     ".hero-title":["Artist of<br><em>Light &amp; Water</em>"],
-    ".hero-sub":['<em class="hero-sub-poem">Receive, let flow, surrender</em>'],
+    ".hero-sub":['<em class="hero-sub-poem">Glass, Washi &amp; Light</em>'],
     ".hero-positioning":["Glass, washi &amp; light \u2014 spatial art for hotels, retail, residences &amp; cultural spaces"],
     ".trust-num":["Since 1983","Worldwide","End-to-end"],
     ".trust-label":["Over 40 years of work","Luxury hotels \u00b7 retail \u00b7 residences \u00b7 cultural spaces","Design, making &amp; installation in-house"],
@@ -1405,7 +1419,7 @@ lb.addEventListener('touchend', function(e){
     ".story-body":["I grew up playing with water.<br>Later, as a diver, I gazed at the light falling through the sea.","Flowing, drifting, freezing, turning to mist, then filling again \u2014 water wears many faces.","Refusing nothing, holding nothing,<br>water accepted every version of me.","Glass is the shape that water briefly takes \u2014<br>a moment of memory made transparent.","To receive everything, to surrender to the current \u2014<br>I mirror in my materials the way of water I learned at sea,<br>and weave spaces of gentle light that impose nothing."],
     ".mid-cta-text":["Bring a singular light to your project."],
     ".mid-cta-link":["Discuss your project \u2192"],
-    ".mid-cta-journal":["<a href=\"journal.html\">Notes on craft &amp; technology｜TECNOFORM JOURNAL →</a>"],
+    ".mid-cta-journal":["<a href=\"https://digital-katsuyo.com/\">Notes on craft &amp; technology｜TECNOFORM JOURNAL →</a>"],
     ".contact-tagline":["Let us talk about your space."],
     ".contact-lead":["Art programmes and lighting objects for hotels, retail and residential spaces \u2014 enquiries welcome."],
     ".contact-cta":["Get in touch"],
@@ -1440,7 +1454,7 @@ lb.addEventListener('touchend', function(e){
   if(document.readyState!=="loading") init(); else document.addEventListener("DOMContentLoaded", init);
 })();
 </script>
-<script src="cinematic.js"></script>
+<script src="cinematic.js?v=1214"></script>
 <script src="mirai.js?v=faq-20261107-1"></script>
 <script type="module" src="faq-ui.mjs?v=faq-20261107-1"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "544778460112444680d89fb7cb171e9f"}'></script><!-- End Cloudflare Web Analytics -->

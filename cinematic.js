@@ -14,6 +14,48 @@
   const en = () => root.lang === 'en';
   const imagePath = slide => (slide.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/) || [,''])[1];
   const projects = slides.map(slide => typeof PROJECTS === 'undefined' ? null : PROJECTS.find(p => (p.slides || []).includes(imagePath(slide))));
+  const opener = document.getElementById('scene-open');
+  const track = document.getElementById('scene-track');
+  const bars = slides.map(() => track.appendChild(document.createElement('i')));
+  opener.addEventListener('click', () => {
+    const p = projects[current];
+    if (p) openLightbox(p, p.slides.indexOf(imagePath(slides[current])));
+  });
+  const collection = document.getElementById('collection');
+  const groups = [
+    ['すべて','All',[]], ['ホテル','Hotels',['Hotel']],
+    ['商業・飲食','Retail & dining',['Restaurant','Retail','Fitness']],
+    ['住宅','Residences',['Residential']], ['公共・展示','Public & exhibitions',['Public','Educational','Exhibition','Cultural']],
+    ['企業・医療','Corporate & healthcare',['Corporate','Medical']]
+  ];
+  const cards = Array.from(document.querySelectorAll('#worksGrid .work-card'));
+  const buttons = groups.map((group,i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.setAttribute('aria-controls','worksGrid');
+    btn.addEventListener('click', () => selectGroup(i));
+    return collection.appendChild(btn);
+  });
+  const count = collection.appendChild(document.createElement('output'));
+  let selected = 0;
+  function selectGroup(index) {
+    selected = index;
+    collection.setAttribute('aria-label',en() ? 'Filter by setting' : '空間の種類で絞り込む');
+    buttons.forEach((btn,i) => {
+      btn.textContent = groups[i][en()?1:0];
+      btn.setAttribute('aria-pressed',String(index === i));
+    });
+    let shown = 0;
+    cards.forEach(card => {
+      const p = PROJECTS.find(item => item.num === card.dataset.num);
+      card.hidden = index !== 0 && !groups[index][2].includes(p.meta.split(' ·')[0]);
+      if (!card.hidden) shown++;
+    });
+    document.getElementById('worksGrid').classList.toggle('filtered',index !== 0);
+    count.textContent = shown + (en() ? ' works' : ' 作品');
+  }
+  selectGroup(0);
+  new MutationObserver(() => selectGroup(selected)).observe(root,{attributes:true,attributeFilter:['lang']});
   function labels() {
     toggle.textContent = paused ? (en() ? 'Motion: off' : '動き：停止中') : (en() ? 'Pause motion' : '動きを止める');
     toggle.setAttribute('aria-pressed', String(paused));
@@ -24,6 +66,8 @@
     document.querySelector('.scene-controls').setAttribute('aria-label', en() ? 'Photographs and motion' : '作品写真と動きの操作');
     document.querySelectorAll('[data-cinema-ja]').forEach(el => { el.textContent = en() ? el.dataset.cinemaEn : el.dataset.cinemaJa; });
     const project = projects[current];
+    opener.disabled = !project;
+    bars.forEach((bar,i) => bar.classList.toggle('lit',i===current));
     const fields = project && typeof tfFields === 'function' ? tfFields(project) : null;
     document.getElementById('scene-title').textContent = fields ? fields.title.split(/<br\s*\/?>/i)[0].replace(/<[^>]*>/g, '') : 'atelier TECNOFORM';
     document.getElementById('scene-number').textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
@@ -39,7 +83,7 @@
   }
   function restartTimer() {
     clearInterval(timer); timer = 0;
-    if (!paused && visible && !document.hidden && slides.length > 1) timer = setInterval(() => show(current + 1), 8500);
+    if (!paused && visible && !document.hidden && !lb.classList.contains('is-open') && slides.length > 1) timer = setInterval(() => show(current + 1), 8500);
   }
   document.getElementById('scene-prev').addEventListener('click', () => { show(current - 1); restartTimer(); });
   document.getElementById('scene-next').addEventListener('click', () => { show(current + 1); restartTimer(); });
@@ -141,6 +185,7 @@
   reduced.addEventListener('change', () => {paused=reduced.matches;sync();});
   document.addEventListener('visibilitychange',sync);
   new IntersectionObserver(entries => {visible=entries[0].isIntersecting;sync();},{threshold:0}).observe(hero);
+  new MutationObserver(restartTimer).observe(lb,{attributes:true,attributeFilter:['class']});
   resize(); sync();
   addEventListener('resize',resize,{passive:true});
 })();
